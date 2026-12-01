@@ -7,7 +7,8 @@ st.title("💬 مرحباً بك! كيف أساعدك اليوم؟")
 with open("data.txt", "r", encoding="utf-8") as f:
     page_info = f.read()
 
-client = genai.Client(api_key=st.secrets["GEMINI_API_KEY"])
+client = genai.Client(vertexai=True, api_key=st.secrets["GEMINI_API_KEY"])
+
 
 if "messages" not in st.session_state:
     st.session_state.messages = []
